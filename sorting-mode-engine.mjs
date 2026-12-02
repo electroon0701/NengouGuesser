@@ -60,7 +60,7 @@ export function generateSortingRound(questionBank,difficulty='normal',{count=5,r
     selected=hellPick(pool,count,rng,365*30);
   }
   if(!selected)selected=diversePick(pool,count,rng,config.allowSameYear);
-  if(!selected)throw new Error('条件に合う問題を5件そろえられませんでした。別の難易度をお試しください。');
+  if(!selected)throw new Error(`条件に合う問題を${count}件そろえられませんでした。別の難易度をお試しください。`);
   return {difficulty,cards:selected,answerOrder:[...selected].sort(compareEvents).map(q=>q.id),crossRegionCount:new Set(selected.map(regionKey)).size};
 }
 export function scoreSortingOrder(answerIds,correctIds){
@@ -68,7 +68,7 @@ export function scoreSortingOrder(answerIds,correctIds){
   const pos=new Map(answerIds.map((id,i)=>[id,i]));let correctPairs=0,totalPairs=0,rankPenalty=0;
   for(let i=0;i<correctIds.length;i++)for(let j=i+1;j<correctIds.length;j++){totalPairs++;if(pos.get(correctIds[i])<pos.get(correctIds[j]))correctPairs++}
   correctIds.forEach((id,rank)=>{rankPenalty+=Math.abs(pos.get(id)-rank)});
-  const pairRate=correctPairs/totalPairs, maxPenalty=correctIds.length*(correctIds.length-1)/2, penaltyRate=rankPenalty/(2*maxPenalty);
+  const pairRate=correctPairs/totalPairs, maxPenalty=Math.floor(correctIds.length*correctIds.length/2), penaltyRate=rankPenalty/Math.max(1,maxPenalty);
   const score=Math.round(1000*(.8*pairRate+.2*(1-penaltyRate)));
   return {score,correctPairs,totalPairs,exact:correctPairs===totalPairs&&rankPenalty===0};
 }

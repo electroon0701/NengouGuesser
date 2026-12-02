@@ -13,7 +13,7 @@
           },
           "status": {
             ".validate": "newData.isString() && (newData.val() === 'lobby' || newData.val() === 'answering' || newData.val() === 'targeting' || newData.val() === 'celebrating' || newData.val() === 'reveal' || newData.val() === 'finished' || newData.val() === 'resetting' || newData.val() === 'resolving')",
-            ".write": "auth != null && newData.val() === 'finished' && data.val() === 'answering' && root.child('rooms').child($room).child('meta').child('mode').val() === 'senjin' && now >= root.child('rooms').child($room).child('meta').child('deadline').val() && root.child('rooms').child($room).child('players').child(auth.uid).exists()"
+            ".write": "auth != null && newData.val() === 'finished' && ((data.val() === 'answering' && root.child('rooms').child($room).child('meta').child('mode').val() === 'senjin' && now >= root.child('rooms').child($room).child('meta').child('deadline').val() && root.child('rooms').child($room).child('players').child(auth.uid).exists()) || (data.val() === 'reveal' && root.child('rooms').child($room).child('meta').child('mode').val() === 'sorting' && auth.uid === root.child('rooms').child($room).child('meta').child('hostUid').val()))"
           },
           "roundIndex": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999"
@@ -37,7 +37,7 @@
             ".validate": "newData.isNumber() && newData.val() >= 0"
           },
           "questionCount": {
-            ".validate": "newData.isNumber() && (newData.val() === 5 || newData.val() === 10 || newData.val() === 15)"
+            ".validate": "newData.isNumber() && ((newData.parent().child('mode').val() === 'sorting' && (newData.val() === 1 || newData.val() === 3 || newData.val() === 5)) || (newData.parent().child('mode').val() !== 'sorting' && (newData.val() === 5 || newData.val() === 10 || newData.val() === 15)))"
           },
           "selectedCategory": {
             ".validate": "newData.isString() && newData.val().length <= 50"
@@ -67,7 +67,13 @@
             }
           },
           "mode": {
-            ".validate": "newData.isString() && (newData.val() === 'standard' || newData.val() === 'survival' || newData.val() === 'senjin' || newData.val() === 'half_individual' || newData.val() === 'half_team' || newData.val() === 'poker')"
+            ".validate": "newData.isString() && (newData.val() === 'standard' || newData.val() === 'survival' || newData.val() === 'senjin' || newData.val() === 'half_individual' || newData.val() === 'half_team' || newData.val() === 'poker' || newData.val() === 'sorting')"
+          },
+          "sortingDifficulty": {
+            ".validate": "newData.isString() && (newData.val() === 'easy' || newData.val() === 'normal' || newData.val() === 'hard' || newData.val() === 'hell' || newData.val() === 'random') && newData.parent().child('mode').val() === 'sorting'"
+          },
+          "sortingCrossRegionCount": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
           },
           "damageDifficulty": {
             ".validate": "newData.isString() && (newData.val() === 'easy' || newData.val() === 'normal' || newData.val() === 'hard' || newData.val() === 'hell')"
@@ -120,6 +126,9 @@
               },
               "joinedAt": {
                 ".validate": "newData.isNumber() && newData.val() >= 0"
+              },
+              "badgeDisplayJson": {
+                ".validate": "newData.isString() && newData.val().length <= 4000"
               }
             }
           },
@@ -131,6 +140,9 @@
               },
               "joinedAt": {
                 ".validate": "newData.isNumber() && newData.val() >= 0"
+              },
+              "badgeDisplayJson": {
+                ".validate": "newData.isString() && newData.val().length <= 4000"
               }
             }
           },
@@ -225,6 +237,18 @@
           },
           "spectatorRevealAnswer": {
             ".validate": "newData.isBoolean()"
+          },
+          "sortingCardCount": {
+            ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 10 && newData.parent().child('mode').val() === 'sorting'"
+          },
+          "sortingQuestionOrders": {
+            ".validate": "newData.hasChildren()",
+            "$round": {
+              ".validate": "newData.hasChildren()",
+              "$index": {
+                ".validate": "$index.matches(/^(0|[1-9][0-9]{0,3})$/) && newData.isString()"
+              }
+            }
           }
         },
         "players": {
@@ -237,6 +261,9 @@
             },
             "joinedAt": {
               ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "badgeDisplayJson": {
+              ".validate": "newData.isString() && newData.val().length <= 4000"
             }
           }
         },
@@ -246,7 +273,7 @@
             "$uid": {
               ".read": "auth != null && (auth.uid === $uid || auth.uid === root.child('rooms').child($room).child('meta').child('hostUid').val() || root.child('rooms').child($room).child('meta').child('status').val() !== 'answering')",
               ".write": "(auth != null && auth.uid === $uid && !data.exists() && $round === root.child('rooms').child($room).child('meta').child('roundKey').val() && root.child('rooms').child($room).child('meta').child('status').val() === 'answering' && now < root.child('rooms').child($room).child('meta').child('deadline').val() + 6000 && (root.child('rooms').child($room).child('players').child($uid).exists() || root.child('rooms').child($room).child('meta').child('participantRoster').child($uid).exists())) || (auth != null && auth.uid === root.child('rooms').child($room).child('meta').child('hostUid').val() && $uid.matches(/^cpu_.*/) && root.child('rooms').child($room).child('meta').child('participantRoster').child($uid).exists() && root.child('rooms').child($room).child('meta').child('status').val() === 'answering' && $round === root.child('rooms').child($room).child('meta').child('roundKey').val())",
-              ".validate": "newData.hasChildren(['year']) && (newData.hasChild('month') === newData.hasChild('day'))",
+              ".validate": "(root.child('rooms').child($room).child('meta').child('mode').val() === 'sorting' && newData.hasChildren(['year','order']) && newData.child('order').hasChildren(['0','1','2','3','4']) && !newData.hasChild('month') && !newData.hasChild('day')) || (root.child('rooms').child($room).child('meta').child('mode').val() !== 'sorting' && newData.hasChildren(['year']) && (newData.hasChild('month') === newData.hasChild('day')))",
               "year": {
                 ".validate": "newData.isNumber() && newData.val() >= -1999 && newData.val() <= 9999"
               },
@@ -265,6 +292,15 @@
               },
               "scoreMultiplier": {
                 ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2)"
+              },
+              "submittedAt": {
+                ".validate": "newData.isNumber() && newData.val() >= 0"
+              },
+              "order": {
+                ".validate": "newData.hasChildren(['0','1','2','3','4'])",
+                "$index": {
+                  ".validate": "newData.isString()"
+                }
               }
             }
           },
@@ -857,6 +893,24 @@
         "$other": {
           ".validate": false
         }
+      }
+    },
+    "onlineProfiles": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "onlineStudy": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "onlineBadges": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
       }
     }
   }
