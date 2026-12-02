@@ -1,6 +1,16 @@
 {
-  "appVersion": "1.21.2",
+  "appVersion": "1.21.3",
   "entries": [
+    {
+      "version": "1.21.3",
+      "date": "2026-12-02",
+      "title": "Firebase itemEvents購読の読み込みエラーを修正",
+      "details": [
+        "Firebase Realtime Database SDKから取得するonChildAdded関数の変数宣言漏れを修正。",
+        "これによりFirebase SDK初期化時のReferenceErrorを防ぎ、アイテム使用履歴の子イベント購読を正常に開始できるように。",
+        "Firebase Rules・既存データ構造・オンライン対戦の動作仕様は変更なし。"
+      ]
+    },
     {
       "version": "1.21.2",
       "date": "2026-12-02",
