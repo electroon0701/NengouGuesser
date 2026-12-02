@@ -6,7 +6,7 @@
     "standardMatches", "survivalMatches", "senjinMatches", "half_individualMatches", "half_teamMatches", "pokerMatches",
     "firstPlaces", "top3Finishes", "winFinishes", "ssFinishes", "sFinishes", "aFinishes", "incredibleFinishes",
     "standardAnswers", "survivalAnswers", "senjinAnswers", "half_individualAnswers", "half_teamAnswers", "pokerAnswers", "pokerWins",
-    "multiplayerFirstPlaces", "multiplayerTies", "sOrBetterFinishes", "perfectHits_basic", "perfectHits_standard", "perfectHits_advanced", "perfectHits_super_advanced", "perfectHits_hell", "perfectYearOnlyHits", "perfectMonthDayHits", "cpuWins_beginner", "cpuWins_exam_candidate", "cpuWins_major", "cpuWins_historian", "cpuWins_god"
+    "multiplayerFirstPlaces", "multiplayerTies", "sOrBetterFinishes", "perfectHits_basic", "perfectHits_standard", "perfectHits_advanced", "perfectHits_super_advanced", "perfectHits_hell", "perfectYearOnlyHits", "perfectMonthDayHits", "cpuWins_beginner", "cpuWins_exam_candidate", "cpuWins_major", "cpuWins_historian", "cpuWins_god", "uniqueQuestionsEncountered", "playerLevel"
   ]);
   function safeKey(value){
     const bytes=new TextEncoder().encode(String(value??""));

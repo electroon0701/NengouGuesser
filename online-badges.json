@@ -538,5 +538,115 @@
     "threshold": 100,
     "rank": 5,
     "weight": 10
+  },
+  {
+    "id": "questions-met-10",
+    "title": "十種の問題と出会った",
+    "description": "異なる問題を10種類プレイする",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "uniqueQuestionsEncountered",
+    "threshold": 10,
+    "rank": 1,
+    "weight": 1
+  },
+  {
+    "id": "questions-met-50",
+    "title": "五十種の問題と出会った",
+    "description": "異なる問題を50種類プレイする",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "uniqueQuestionsEncountered",
+    "threshold": 50,
+    "rank": 2,
+    "weight": 2
+  },
+  {
+    "id": "questions-met-100",
+    "title": "百種の問題と出会った",
+    "description": "異なる問題を100種類プレイする",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "uniqueQuestionsEncountered",
+    "threshold": 100,
+    "rank": 3,
+    "weight": 4
+  },
+  {
+    "id": "questions-met-300",
+    "title": "三百種の問題と出会った",
+    "description": "異なる問題を300種類プレイする",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "uniqueQuestionsEncountered",
+    "threshold": 300,
+    "rank": 4,
+    "weight": 7
+  },
+  {
+    "id": "level-reached-5",
+    "title": "LEVEL 5 到達",
+    "description": "プレイヤーレベル 5 に到達する",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "playerLevel",
+    "threshold": 5,
+    "rank": 1,
+    "weight": 1
+  },
+  {
+    "id": "level-reached-10",
+    "title": "LEVEL 10 到達",
+    "description": "プレイヤーレベル 10 に到達する",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "playerLevel",
+    "threshold": 10,
+    "rank": 2,
+    "weight": 2
+  },
+  {
+    "id": "level-reached-20",
+    "title": "LEVEL 20 到達",
+    "description": "プレイヤーレベル 20 に到達する",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "playerLevel",
+    "threshold": 20,
+    "rank": 3,
+    "weight": 4
+  },
+  {
+    "id": "level-reached-30",
+    "title": "LEVEL 30 到達",
+    "description": "プレイヤーレベル 30 に到達する",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "playerLevel",
+    "threshold": 30,
+    "rank": 4,
+    "weight": 7
+  },
+  {
+    "id": "level-reached-50",
+    "title": "LEVEL 50 到達",
+    "description": "プレイヤーレベル 50 に到達する",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "playerLevel",
+    "threshold": 50,
+    "rank": 5,
+    "weight": 10
+  },
+  {
+    "id": "level-reached-75",
+    "title": "LEVEL 75 到達",
+    "description": "プレイヤーレベル 75 に到達する",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "playerLevel",
+    "threshold": 75,
+    "rank": 5,
+    "weight": 10
+  },
+  {
+    "id": "level-reached-100",
+    "title": "LEVEL 100 到達",
+    "description": "プレイヤーレベル 100 に到達する",
+    "icon": "./assets/badges/medal-star.jpeg",
+    "metric": "playerLevel",
+    "threshold": 100,
+    "rank": 5,
+    "weight": 10
   }
 ]

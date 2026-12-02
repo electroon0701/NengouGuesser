@@ -1,4 +1,4 @@
-/* Ten configurable weighted-score grades. */
+/* Configurable weighted-score grades and independent level layouts. */
 window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
   {
     "level": 1,
@@ -7,7 +7,12 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#27343d",
     "borderColor": "#60717b",
     "layout": "plain",
-    "minPoints": 0
+    "minPoints": 0,
+    "minLevel": 1,
+    "levelLayout": "plain",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
   },
   {
     "level": 2,
@@ -16,7 +21,12 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#20384b",
     "borderColor": "#5da6d9",
     "layout": "plain",
-    "minPoints": 2
+    "minPoints": 2,
+    "minLevel": 3,
+    "levelLayout": "plain",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
   },
   {
     "level": 3,
@@ -25,7 +35,12 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#203f38",
     "borderColor": "#57b88d",
     "layout": "banner",
-    "minPoints": 5
+    "minPoints": 5,
+    "minLevel": 5,
+    "levelLayout": "banner",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
   },
   {
     "level": 4,
@@ -34,7 +49,12 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#34284a",
     "borderColor": "#a77ad6",
     "layout": "banner",
-    "minPoints": 10
+    "minPoints": 10,
+    "minLevel": 7,
+    "levelLayout": "banner",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
   },
   {
     "level": 5,
@@ -43,7 +63,12 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#49391f",
     "borderColor": "#d6aa4f",
     "layout": "orbit",
-    "minPoints": 18
+    "minPoints": 18,
+    "minLevel": 9,
+    "levelLayout": "orbit",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
   },
   {
     "level": 6,
@@ -52,7 +77,12 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#4a2c20",
     "borderColor": "#d9854d",
     "layout": "orbit",
-    "minPoints": 28
+    "minPoints": 28,
+    "minLevel": 11,
+    "levelLayout": "orbit",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
   },
   {
     "level": 7,
@@ -61,7 +91,12 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#4a202b",
     "borderColor": "#d85b75",
     "layout": "crown",
-    "minPoints": 42
+    "minPoints": 42,
+    "minLevel": 13,
+    "levelLayout": "crown",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
   },
   {
     "level": 8,
@@ -70,7 +105,12 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#1d4145",
     "borderColor": "#56b7bd",
     "layout": "crown",
-    "minPoints": 60
+    "minPoints": 60,
+    "minLevel": 15,
+    "levelLayout": "crown",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
   },
   {
     "level": 9,
@@ -79,7 +119,12 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#4b4020",
     "borderColor": "#e0c35e",
     "layout": "crown",
-    "minPoints": 85
+    "minPoints": 85,
+    "minLevel": 17,
+    "levelLayout": "crown",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
   },
   {
     "level": 10,
@@ -88,6 +133,81 @@ window.CHRONOS_ONLINE_BADGE_GRADES = Object.freeze([
     "backgroundColor": "#563b19",
     "borderColor": "#f0cf73",
     "layout": "crown",
-    "minPoints": 120
+    "minPoints": 120,
+    "minLevel": 19,
+    "levelLayout": "crown",
+    "levelNameColor": "#d9e2e8",
+    "levelBackgroundColor": "#27343d",
+    "levelBorderColor": "#60717b"
+  },
+  {
+    "level": 11,
+    "name": "GRADE 11",
+    "minPoints": 160,
+    "nameColor": "#ffffff",
+    "backgroundColor": "#26364d",
+    "borderColor": "#80c9ff",
+    "layout": "crown",
+    "minLevel": 21,
+    "levelLayout": "crown",
+    "levelNameColor": "#b8e6ff",
+    "levelBackgroundColor": "#1b344d",
+    "levelBorderColor": "#6ab8ed"
+  },
+  {
+    "level": 12,
+    "name": "GRADE 12",
+    "minPoints": 210,
+    "nameColor": "#ffffff",
+    "backgroundColor": "#26364d",
+    "borderColor": "#80c9ff",
+    "layout": "crown",
+    "minLevel": 23,
+    "levelLayout": "crown",
+    "levelNameColor": "#b8e6ff",
+    "levelBackgroundColor": "#1b344d",
+    "levelBorderColor": "#6ab8ed"
+  },
+  {
+    "level": 13,
+    "name": "GRADE 13",
+    "minPoints": 270,
+    "nameColor": "#ffffff",
+    "backgroundColor": "#26364d",
+    "borderColor": "#80c9ff",
+    "layout": "crown",
+    "minLevel": 25,
+    "levelLayout": "crown",
+    "levelNameColor": "#b8e6ff",
+    "levelBackgroundColor": "#1b344d",
+    "levelBorderColor": "#6ab8ed"
+  },
+  {
+    "level": 14,
+    "name": "GRADE 14",
+    "minPoints": 340,
+    "nameColor": "#ffffff",
+    "backgroundColor": "#26364d",
+    "borderColor": "#80c9ff",
+    "layout": "crown",
+    "minLevel": 27,
+    "levelLayout": "crown",
+    "levelNameColor": "#b8e6ff",
+    "levelBackgroundColor": "#1b344d",
+    "levelBorderColor": "#6ab8ed"
+  },
+  {
+    "level": 15,
+    "name": "GRADE 15",
+    "minPoints": 420,
+    "nameColor": "#ffffff",
+    "backgroundColor": "#26364d",
+    "borderColor": "#80c9ff",
+    "layout": "crown",
+    "minLevel": 29,
+    "levelLayout": "crown",
+    "levelNameColor": "#b8e6ff",
+    "levelBackgroundColor": "#1b344d",
+    "levelBorderColor": "#6ab8ed"
   }
 ].map(grade => Object.freeze(grade)));
