@@ -855,6 +855,43 @@
     if(!sortingRevealLocalDeadlines.has(transitionKey))sortingRevealLocalDeadlines.set(transitionKey,Date.now()+revealDuration);
     const localRevealUntil=sortingRevealLocalDeadlines.get(transitionKey);
     const remaining=Math.max(0,revealUntil-Date.now(),localRevealUntil-Date.now());
+    // ソロプレイでは自動で次問へ進めず、本人が正解と自分の回答を確認してから進む。
+    // これにより、単独参加時に発表画面が短時間で閉じる問題を避ける。
+    if(participants.length<=1){
+      clearTimeout(transitionJob);
+      lastTransition=transitionKey;
+      if(isHost){
+        const advanceButtonId="onlineSortingRevealAdvance";
+        if(!$(advanceButtonId)){
+          const label=round+1<total?"確認して次の問題へ":"確認して最終結果へ";
+          const button=document.createElement("button");
+          button.id=advanceButtonId;
+          button.className="primary";
+          button.textContent=label;
+          button.style.marginTop="12px";
+          button.addEventListener("click",async()=>{
+            button.disabled=true;
+            try{
+              if(!meta||meta.mode!=="sorting"||meta.status!=="reveal"||Number(meta.roundIndex)!==round)return;
+              if(round+1<total){
+                const nextOrder=meta.sortingQuestionOrders?.[round+1];
+                if(!Array.isArray(nextOrder)||nextOrder.length!==(Number(meta.sortingCardCount)||5)){
+                  await update(ref(db,`rooms/${room}/meta`),{status:"finished",sortingRevealStartedAt:0,sortingRevealUntil:0});
+                  return;
+                }
+                await set(ref(db,`rooms/${room}/answers/${round+1}`),null);
+                delete roundsAnswers[round+1];
+                answers={};
+                const nextQuestions=nextOrder.map(id=>BANK.find(q=>q.id===id)).filter(Boolean);
+                await update(ref(db,`rooms/${room}/meta`),{questionOrder:nextOrder,roundIndex:round+1,roundKey:String(round+1),sortingRevealStartedAt:0,sortingRevealUntil:0,sortingCrossRegionCount:new Set(nextQuestions.map(q=>q.region||q.category||"不明")).size,status:"answering",deadline:Date.now()+90000});
+              }else await update(ref(db,`rooms/${room}/meta`),{status:"finished",sortingRevealStartedAt:0,sortingRevealUntil:0});
+            }catch(error){button.disabled=false;errorInLobby(error)}
+          });
+          $("gameMessage").appendChild(button);
+        }
+      }
+      return;
+    }
     if(sortingRevealLocalDeadlines.size>20){for(const key of sortingRevealLocalDeadlines.keys()){if(key!==transitionKey){sortingRevealLocalDeadlines.delete(key);if(sortingRevealLocalDeadlines.size<=10)break;}}}
     if(isHost&&lastTransition!==transitionKey){lastTransition=transitionKey;clearTimeout(transitionJob);transitionJob=setTimeout(async()=>{try{const stillWait=Math.max(0,localRevealUntil-Date.now());if(stillWait>0){transitionJob=setTimeout(()=>{lastTransition="";renderOnlineSortingReveal()},stillWait);return}if(!meta||meta.mode!=="sorting"||meta.status!=="reveal"||Number(meta.roundIndex)!==round)return;if(round+1<total){const nextOrder=meta.sortingQuestionOrders?.[round+1];if(!Array.isArray(nextOrder)||nextOrder.length!==(Number(meta.sortingCardCount)||5)){await update(ref(db,`rooms/${room}/meta`),{status:"finished"});return}await set(ref(db,`rooms/${room}/answers/${round+1}`),null);delete roundsAnswers[round+1];answers={};const nextQuestions=nextOrder.map(id=>BANK.find(q=>q.id===id)).filter(Boolean);await update(ref(db,`rooms/${room}/meta`),{questionOrder:nextOrder,roundIndex:round+1,roundKey:String(round+1),sortingRevealStartedAt:0,sortingRevealUntil:0,sortingCrossRegionCount:new Set(nextQuestions.map(q=>q.region||q.category||"不明")).size,status:"answering",deadline:Date.now()+90000})}else await update(ref(db,`rooms/${room}/meta`),{status:"finished",sortingRevealStartedAt:0,sortingRevealUntil:0})}catch(error){errorInLobby(error)}},remaining)}}
   function renderOnlineSortingResult(){const total=Number(meta.questionCount)||1,orders=Array.isArray(meta.sortingQuestionOrders)?meta.sortingQuestionOrders:[meta.questionOrder||[]],participants=Object.keys(meta.participantRoster||playerData),ranking=participants.map(id=>{const perRound=orders.map((ids,round)=>{const correct=[...ids].sort((a,b)=>compareEvents(BANK.find(q=>q.id===a),BANK.find(q=>q.id===b))),answer=roundsAnswers?.[round]?.[id];return answer?scoreSortingOrder(answer.order||[],correct):{score:0,correctPairs:0,totalPairs:correct.length*(correct.length-1)/2,exact:false}}),sum=perRound.reduce((n,x)=>n+x.score,0),average=Math.round(sum/Math.max(1,orders.length));return {id,sum,score:average,perRound,correctRounds:perRound.filter(x=>x.exact).length}}).sort((a,b)=>b.sum-a.sum||b.score-a.score);if(uid){const i=ranking.findIndex(x=>x.id===uid),own=ranking[i];if(own)recordOnlineMatchCompletion(false,{rank:i+1,rankLabel:rankForPercent(own.score/10,false).label,rankKey:rankForPercent(own.score/10,false).key,points:own.score,scorePercent:own.score/10,multiplayerFirstPlace:participants.filter(id=>!String(id).startsWith("cpu_")).length>1&&Boolean(ranking[0]?.sum===own.sum),tiedWithHuman:ranking.some(x=>x.id!==uid&&!String(x.id).startsWith("cpu_")&&x.sum===own.sum)})}const rounds=orders.map((ids,round)=>{const correct=[...ids].sort((a,b)=>compareEvents(BANK.find(q=>q.id===a),BANK.find(q=>q.id===b)));return `<details class="resultbox"><summary>第${round+1}問 · ${correct.length}枚の正解順</summary><ol class="answerlist">${correct.map((id,i)=>{const q=BANK.find(x=>x.id===id);return q?`<li class="answeritem"><span>${escapeHtml(q.event)}<small class="online-sorting-region">${q.era==="BCE"?`紀元前${q.year}年`:`${q.year}年`}${q.month&&q.day?` ${q.month}月${q.day}日`:""} · ${escapeHtml(q.region||q.category||"地域不明")}</small></span></li>`:""}).join("")}</ol></details>`}).join("");$("finished").innerHTML=`<div class="center"><div class="good small">CHRONOLOGY BATTLE</div><h2>並び替え 結果</h2><p class="notice">${total}問 · ${Number(meta.sortingCardCount)||5}枚ずつ · 各問1000点満点。順位は合計点、表示点は1問あたりの平均です。</p></div><div class="answerlist">${ranking.map((x,i)=>`<div class="resultbox"><div class="answeritem"><span>${i+1}位　${playerIdentityMarkup(playerData[x.id]||meta.participantRoster?.[x.id],x.id)}</span><b>${x.sum}点</b></div><p class="muted small">平均 ${x.score}点 / 問 · 完全正解 ${x.correctRounds}/${total}問</p><div>${x.perRound.map((r,j)=>`<span class="sorting-round-pill">第${j+1}問 ${r.score}点</span>`).join("")}</div></div>`).join("")}</div><details class="resultbox"><summary>各問題の正解順を確認</summary>${rounds}</details><p class="notice">${isHost?"設定を引き継いで再戦できます。":"ホストが再戦を開始するまでお待ちください。"}</p><div class="center">${isHost?'<button class="primary" id="playAgain">このルームで再戦</button> ':""}<button class="secondary" id="leaveFinal">最初の画面へ</button></div><div id="replayError" class="error"></div>`;if(isHost)$("playAgain").addEventListener("click",beginReplay);$("leaveFinal").addEventListener("click",()=>exitRoom())}
